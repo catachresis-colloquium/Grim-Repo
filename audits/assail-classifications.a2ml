@@ -1,4 +1,10 @@
+# SPDX-License-Identifier: MPL-2.0
+# assail-classifications.a2ml — Hypatia/assail suppression classifications for grim-repo
 %A2ML
+- identity:
+    name: 'grim-repo'
+    project: 'grim-repo'
+    version: '1.0.0'
 - suppression:
     file: 'scripts/src/scripts/content/DarkMode.res.mjs'
     rule: 'DynamicCodeExecution'
