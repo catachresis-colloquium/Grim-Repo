@@ -11,6 +11,12 @@ Compliant]([https://img.shields.io/badge/RSR-Bronze-cd7f32)](https://rhodium-sta
 
 == Overview
 
+*Status: port in progress.* `src/` currently holds six AffineScript
+module stubs (`module X;` plus a TODO); there are no ReScript sources,
+no `bsconfig.json`/`rescript.json`, and nothing that builds or runs yet.
+The module descriptions below are the design being ported to, not a
+working toolkit. `just build` says so and exits non-zero.
+
 GrimRepo is a modular toolkit for elevating repositories to professional
 standards across GitLab, GitHub, and Bitbucket. The project embodies the
 principle that *repositories should be narratable, audit-grade, and
@@ -52,41 +58,24 @@ and symbolic trust*.
 
 === Prerequisites
 
-* ReScript compiler (`+npm+` `+install+` `+-g+` `+rescript+`)
 * Git
 * just (task runner)
-* (Optional) Nix with flakes enabled for reproducible builds
+
+There is no compiler prerequisite yet, because there is no buildable
+code yet (see Status above).
 
 === Quick Start
 
 [source,bash]
 ----
-= Clone the repository
-git clone https://gitlab.com/extensions-library/monkey-scripts/grimrepo-scripts.git
-cd grimrepo-scripts
+git clone https://github.com/hyperpolymath/grim-repo.git
+cd grim-repo
 
-= Build ReScript to JavaScript
-just build
-
-= Or use Nix
-nix develop
-just build
-
-= Validate RSR compliance
+# List what exists; `just build` reports the stub state honestly
+just --list
+just doctor
 just verify-rsr
 ----
-
-=== As Userscript
-
-Install via [GreasyFork](https://greasyfork.org) (coming soon) or
-manually:
-
-[arabic]
-. Install a userscript manager (Tampermonkey, Violentmonkey,
-Greasemonkey)
-. Load `+dist/grimrepo.user.js+`
-. Visit any GitLab/GitHub/Bitbucket repository
-. Access GrimRepo tools via the injected UI
 
 == Features
 
@@ -98,9 +87,8 @@ Greasemonkey)
 
 === Type Safety
 
-* *ReScript implementation* with sound type system
-* *Compile-time guarantees* - no runtime type errors
-* *Pattern matching exhaustiveness* checked at compile-time
+* *Planned*: an AffineScript implementation (the stubs in `src/`)
+* No compile-time guarantees are claimed yet: the modules are empty
 
 === Memory Safety
 
@@ -110,117 +98,57 @@ Greasemonkey)
 
 == RSR Compliance
 
-This project achieves *Bronze-level* Rhodium Standard Repository
-compliance:
-
-* ✅ *616 lines of ReScript code* (515% over 100-line minimum!) with
-zero runtime dependencies
-* ✅ *Type safety* via ReScript’s sound type system
-* ✅ *Memory safety* through immutable-by-default functional programming
-* ✅ *Offline-first* - no network dependencies
-* ✅ *Complete documentation* (README, LICENSE, SECURITY, CONTRIBUTING,
-CODE_OF_CONDUCT)
-* ✅ *.well-known/* directory (security.txt, ai.txt, humans.txt)
-* ✅ *Build system* (ReScript compiler, Justfile, Nix flake)
-* ✅ *CI/CD pipeline* (.gitlab-ci.yml with ReScript builds)
-* ✅ *WASM-ready* architecture for performance
-* ✅ *TPCF Perimeter 3* - Community Sandbox (open contribution)
+No compliance level is claimed while the modules are stubs. In
+particular, earlier claims of hundreds of lines of ReScript, a Nix
+flake, a `bsconfig.json`, a `.well-known/` directory and a GitLab CI
+pipeline do not describe this tree; `just verify-rsr` checks the files
+that are actually here.
 
 == Project Structure
 
 ....
-grimrepo-scripts/
-├── .well-known/
-│   ├── security.txt          # RFC 9116 security contact
-│   ├── ai.txt               # AI training policies
-│   └── humans.txt           # Attribution and credits
-├── src/
-│   ├── GrimRepoTypes.res    # Core type definitions
-│   ├── Bootstrap.res        # Repo structure bootstrapper
-│   ├── Community.res        # Community standards helper
-│   ├── Audit.res            # Golden registry auditor
-│   └── GrimRepo.res         # Main entry point & public API
-├── lib/
-│   └── grimrepo.js          # Minimal JavaScript glue code
+grim-repo/
+├── src/                     # AffineScript module stubs (TODO bodies)
+│   ├── GrimRepoTypes.affine
+│   ├── Bootstrap.affine
+│   ├── Community.affine
+│   ├── Audit.affine
+│   ├── GrimRepo.affine
+│   └── Utils.affine
+├── test/                    # AffineScript test stubs
 ├── docs/
-│   ├── ROADMAP.md           # Comprehensive 6-phase roadmap
-│   └── architecture.md      # System design documentation
-├── .gitlab-ci.yml           # CI/CD pipeline (ReScript builds)
-├── Justfile                 # Build automation (ReScript tasks)
-├── flake.nix                # Nix reproducible builds
-├── bsconfig.json            # ReScript configuration
-├── LICENSE.txt              # Dual MIT + Palimpsest v0.8
-├── SECURITY.md              # Security policies
-├── CONTRIBUTING.md          # Contribution guidelines
-├── CODE_OF_CONDUCT.md      # Community conduct
-├── MAINTAINERS.md           # Project maintainers
-├── CHANGELOG.md             # Version history
-└── README.md                # This file
+├── Justfile                 # Task automation
+├── QUICKSTART-USER.adoc
+├── QUICKSTART-DEV.adoc
+├── LICENSE
+└── README.adoc              # This file
 ....
 
 == Development
 
 [source,bash]
 ----
-= Build ReScript
-just build
-
-= Watch mode for development
-just watch-rescript
-
-= Format code
-just format
-
-= Verify RSR compliance
-just verify-rsr
-
-= Count lines of code
-just loc
-
-= Show project statistics
-just stats
-
-= Clean build artifacts
-just clean
-----
-
-== Using Just
-
-We use [just](https://github.com/casey/just) for task automation:
-
-[source,bash]
-----
-= Show all available recipes
+# Show all available recipes
 just --list
 
-= Build the project (ReScript to JavaScript)
+# Report the stub state (exits non-zero until modules are ported)
 just build
 
-= Development mode with watch
-just watch-rescript
-
-= Verify RSR Bronze compliance
+# Verify the documentation files that exist
 just verify-rsr
 
-= Clean build artifacts
+# Count lines of AffineScript
+just loc
+
+# Show project statistics
+just stats
+
+# Clean build artifacts
 just clean
 ----
 
-== Using Nix
-
-Reproducible builds with Nix:
-
-[source,bash]
-----
-= Enter development shell
-nix develop
-
-= Build the project
-nix build
-
-= Run checks
-nix flake check
-----
+There is no Nix flake in this repository, so `nix develop` /
+`nix build` do not work here.
 
 == Contributing
 
